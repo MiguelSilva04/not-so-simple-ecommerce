@@ -1,4 +1,4 @@
-FROM mcr.microsoft.com/dotnet/sdk:6.0-alpine as build
+FROM mcr.microsoft.com/dotnet/sdk:6.0-alpine AS build
 WORKDIR /nsse-backend
 COPY . .
 RUN dotnet publish /nsse-backend/src/services/NotSoSimpleEcommerce.Main/NotSoSimpleEcommerce.Main.csproj \
@@ -11,9 +11,7 @@ COPY --from=build /nsse-backend/publish .
 EXPOSE 443
 
 RUN adduser dotnet --disabled-password
-RUN apk add curl 
-
+RUN apk add curl
 USER dotnet
-HEALTHCHECK CMD curl -k --fail https://localhost:443/main/health
+HEALTHCHECK CMD curl -k --fail https://localhost:443/main/health || exit 1
 ENTRYPOINT ["dotnet", "/nsse-backend/NotSoSimpleEcommerce.Main.dll"]
-

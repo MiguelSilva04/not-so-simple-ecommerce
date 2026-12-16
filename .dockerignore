@@ -23,3 +23,17 @@
 **/values.dev.yaml
 LICENSE
 README.md
+
+# Sensitive files
+**/.env.*
+**/.aws
+certificates/
+**/*.key
+**/*.pfx
+**/*.p12
+
+# Terraform
+**/.terraform
+**/*.tfstate*
+**/*.tfvars
+**/*.tfvars.json
