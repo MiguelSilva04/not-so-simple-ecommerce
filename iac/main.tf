@@ -1,4 +1,5 @@
 provider "aws" {
+
   access_key                  = "mock_access_key"
   secret_key                  = "mock_secret_key"
   region                      = "us-east-1"
@@ -8,7 +9,7 @@ provider "aws" {
   skip_requesting_account_id  = true
 
   endpoints {
-    sqs             = "http://nsse.localstack.internal:4566"
+    sqs = "http://nsse.localstack.internal:4566"
   }
 }
 
@@ -18,8 +19,9 @@ resource "aws_sqs_queue" "emailNotificationQueue" {
   max_message_size          = 2048
   message_retention_seconds = 86400
   receive_wait_time_seconds = 10
+  
   tags = {
-    Environment = "Local"
+    Environment = "production"
   }
 }
 
@@ -29,8 +31,9 @@ resource "aws_sqs_queue" "productStockQueue" {
   max_message_size          = 2048
   message_retention_seconds = 86400
   receive_wait_time_seconds = 10
+  
   tags = {
-    Environment = "Local"
+    Environment = "production"
   }
 }
 
@@ -40,7 +43,8 @@ resource "aws_sqs_queue" "invoiceQueue" {
   max_message_size          = 2048
   message_retention_seconds = 86400
   receive_wait_time_seconds = 10
+  
   tags = {
-    Environment = "Local"
+    Environment = "production"
   }
 }

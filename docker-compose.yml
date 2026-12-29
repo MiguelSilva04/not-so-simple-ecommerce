@@ -16,3 +16,5 @@ services:
     volumes:
       - ${CERTIFICATES_HOST_PATH}:${CERTIFICATES_CONTAINER_PATH}
       - ${AWS_CREDENTIALS_HOST_PATH}:${AWS_CREDENTIALS_CONTAINER_PATH}
+    networks:
+      - nsse-network
